@@ -9,7 +9,6 @@ const winningCombos = [
   [0, 4, 8],
   [2, 4, 6],
 ];
-
 /*---------------------------- Variables (state) ----------------------------*/
 let board;
 let turn;
@@ -18,7 +17,7 @@ let tie;
 /*------------------------ Cached Element References ------------------------*/
 const squareEls = document.querySelectorAll(".sqr");
 const messageEl = document.querySelector("#message");
-const resetButtonEl = document.querySelector("button")
+const resetButtonEl = document.querySelector("button");
 /*-------------------------------- Functions --------------------------------*/
 const render = () => {
   console.log("Render function");
@@ -55,19 +54,18 @@ const placePiece = (index) => {
   board[index] = turn;
 };
 const checkForWinner = () => {
-  //TBU code
-  winningCombos.forEach(combo => {
-    const firstIndex = combo[0]
-    const secondIndex = combo[1]
-    const thirdIndex = combo[2]
-    const firstValue = board[firstIndex]
-    const secondValue = board[secondIndex]
-    const thirdValue = board[thirdIndex]
-    if(firstValue && firstValue === secondValue && firstValue === thirdValue){
-        winner = true
-        return
+  winningCombos.forEach((combo) => {
+    const firstIndex = combo[0];
+    const secondIndex = combo[1];
+    const thirdIndex = combo[2];
+    const firstValue = board[firstIndex];
+    const secondValue = board[secondIndex];
+    const thirdValue = board[thirdIndex];
+    if (firstValue && firstValue === secondValue && firstValue === thirdValue) {
+      winner = true;
+      return;
     }
-  }) 
+  });
 };
 
 const checkForTie = () => {
@@ -102,4 +100,4 @@ init();
 squareEls.forEach(function (squareEl) {
   squareEl.addEventListener("click", handleClick);
 });
-resetButtonEl.addEventListener("click", init)
+resetButtonEl.addEventListener("click", init);
